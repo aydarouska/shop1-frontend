@@ -232,7 +232,8 @@ export default function AdminProducts() {
           </div>
           <div className="col-md-6">
             <label className="form-label">{t("admin.nameEn")}</label>
-            <input name="nameEn" dir="ltr" className="form-control" value={form.nameEn} onChange={handleChange} />
+            {/* تم تعديلها: خانات الانجليزى بقت مطلوبه عشان الموقع الانجليزى مايظهرش فيه كلام عربى */}
+            <input name="nameEn" dir="ltr" required className="form-control" value={form.nameEn} onChange={handleChange} />
           </div>
           {/* الوصف عربى و انجليزى */}
           <div className="col-md-6">
@@ -241,7 +242,7 @@ export default function AdminProducts() {
           </div>
           <div className="col-md-6">
             <label className="form-label">{t("admin.descEn")}</label>
-            <textarea name="descriptionEn" dir="ltr" rows={3} className="form-control" value={form.descriptionEn} onChange={handleChange} />
+            <textarea name="descriptionEn" dir="ltr" rows={3} required className="form-control" value={form.descriptionEn} onChange={handleChange} />
           </div>
           {/* التصنيف عربى و انجليزى */}
           <div className="col-md-6">
@@ -250,7 +251,7 @@ export default function AdminProducts() {
           </div>
           <div className="col-md-6">
             <label className="form-label">{t("admin.categoryEn")}</label>
-            <input name="categoryEn" dir="ltr" className="form-control" value={form.categoryEn} onChange={handleChange} />
+            <input name="categoryEn" dir="ltr" required className="form-control" value={form.categoryEn} onChange={handleChange} />
           </div>
           {/* السعر بالجنيه - المخزن - البراند */}
           <div className="col-md-4">
