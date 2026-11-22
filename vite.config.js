@@ -19,7 +19,7 @@ const spaFallback = () => ({
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), spaFallback()],
-  // مهم لـ GitHub Pages (الموقع شغال تحت /E-commerce-training-one/)
-  // و وقت التطوير افتح: http://localhost:5173/E-commerce-training-one/
-  base: "/E-commerce-training-one/",
+  // مهم لـ GitHub Pages (الموقع شغال تحت /E-commerce-frontend-training-one/)
+  // و وقت التطوير افتح: http://localhost:5173/E-commerce-frontend-training-one/
+  base: "/E-commerce-frontend-training-one/",
 });

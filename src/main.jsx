@@ -16,7 +16,7 @@ createRoot(document.getElementById("root")).render(
   <StrictMode>
     {/* Provider بيدى الـ redux store لكل المكونات */}
     <Provider store={store}>
-      {/* basename = /E-commerce-training-one/ (من vite.config.js) */}
+      {/* basename = /E-commerce-frontend-training-one/ (من vite.config.js) */}
       <BrowserRouter basename={import.meta.env.BASE_URL}>
         <App />
       </BrowserRouter>
