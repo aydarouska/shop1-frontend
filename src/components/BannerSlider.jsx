@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { banners } from "../data/banners";
+import { resolveProductImage } from "../utils/image";
 import useI18n from "../hooks/useI18n";
 import Icon from "./Icon";
 
@@ -58,24 +59,20 @@ export default function BannerSlider() {
       {/* الشريط اللى فيه كل البانرات جنب بعض و بيتحرك حسب index */}
       <div className="d-flex h-100 tw:transition-transform tw:duration-500" style={{ transform: `translateX(-${index * 100}%)` }}>
         {banners.map((banner, i) => (
-          <div key={banner.id} className="position-relative h-100 tw:shrink-0 tw:w-full" aria-hidden={i !== index}>
-            {/* صوره البانر */}
-            <img
-              src={banner.image}
-              alt={tr(banner, "title")}
-              loading={i === 0 ? "eager" : "lazy"}
-              className="position-absolute w-100 h-100 tw:inset-0 tw:object-cover"
-            />
-            {/* طبقه سودا شفافه فوق الصوره عشان الكلام يبان */}
-            <div className="position-absolute tw:inset-0 tw:bg-black/45" />
+          // تم تعديلها: البانر بقى خلفيه متدرجه + الكلام على جنب + صوره المنتج فى كارت على الجنب التانى
+          <div key={banner.id} className="banner-slide h-100 tw:shrink-0 tw:w-full" style={{ background: banner.gradient }} aria-hidden={i !== index}>
             {/* الكلام و الزرار - بياخد اتجاه اللغه الحاليه */}
-            <div dir={dir} className="container position-relative h-100 d-flex flex-column justify-content-center text-white px-4 px-md-5">
-              <h2 className="fw-bold display-6">{tr(banner, "title")}</h2>
-              <p className="lead mb-3">{tr(banner, "subtitle")}</p>
-              <div>
-                <Link to={`/?category=${encodeURIComponent(banner.category)}#products`} className="btn btn-accent btn-lg">
+            <div dir={dir} className="container banner-inner h-100 d-flex align-items-center justify-content-between gap-4 text-white">
+              <div className="banner-text">
+                <h2 className="fw-bold display-6 mb-2">{tr(banner, "title")}</h2>
+                <p className="lead mb-3 opacity-75">{tr(banner, "subtitle")}</p>
+                <Link to={`/?category=${encodeURIComponent(banner.category)}#products`} className="btn btn-light btn-lg fw-bold" tabIndex={i === index ? 0 : -1}>
                   {tr(banner, "cta")}
                 </Link>
+              </div>
+              {/* صوره المنتج (بتختفى على الموبايل الصغير) */}
+              <div className="banner-img d-none d-sm-block">
+                <img src={resolveProductImage(banner.image)} alt="" loading={i === 0 ? "eager" : "lazy"} />
               </div>
             </div>
           </div>

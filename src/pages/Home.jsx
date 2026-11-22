@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import { fetchProducts, fetchFeaturedProducts } from "../store/productsSlice";
 import useI18n from "../hooks/useI18n";
 import BannerSlider from "../components/BannerSlider";
+import Hero from "../components/Hero";
 import ProductCard, { ProductCardSkeleton } from "../components/ProductCard";
 import Pagination from "../components/Pagination";
 import Icon from "../components/Icon";
@@ -58,11 +59,12 @@ export default function Home() {
 
   return (
     <>
-      {!isFiltering && <BannerSlider />}
+      {/* تم تعديلها: الـ Hero الجديد فى الاول و البانرات بقت تحت كعروض */}
+      {!isFiltering && <Hero />}
 
       {/* شريط مميزات المتجر (شحن - دفع آمن - طرق دفع مصريه) */}
       {!isFiltering && (
-        <section className="container my-4">
+        <section className="container features-overlap">
           <div className="row g-3">
             {[
               { icon: "truck", title: t("home.feature.shipping"), text: t("home.feature.shippingText") },
@@ -70,9 +72,9 @@ export default function Home() {
               { icon: "phone", title: t("home.feature.wallets"), text: t("home.feature.walletsText") },
             ].map((f) => (
               <div className="col-md-4" key={f.icon}>
-                <div className="card h-100 border-0 shadow-sm">
-                  <div className="card-body d-flex gap-3 align-items-center">
-                    <span className="tw:inline-flex tw:h-12 tw:w-12 tw:items-center tw:justify-center tw:rounded-xl bg-brand-soft text-brand">
+                <div className="feature-card h-100">
+                  <div className="card-body d-flex gap-3 align-items-center p-3">
+                    <span className="feature-icon">
                       <Icon name={f.icon} size={24} />
                     </span>
                     <div>
@@ -90,7 +92,8 @@ export default function Home() {
       {/* المنتجات المميزه */}
       {!isFiltering && featuredItems.length > 0 && (
         <section className="container my-5">
-          <h2 className="h4 fw-bold mb-3">{t("home.featured")}</h2>
+          <h2 className="h4 section-title">{t("home.featured")}</h2>
+          <p className="text-secondary small mb-4">{t("home.featuredSub")}</p>
           <div className="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
             {featuredItems.slice(0, 4).map((product) => (
               <div className="col" key={product.id}>
@@ -101,12 +104,21 @@ export default function Home() {
         </section>
       )}
 
+      {/* البانرات (عروض) */}
+      {!isFiltering && (
+        <section className="container my-5">
+          <div className="banner-wrap">
+            <BannerSlider />
+          </div>
+        </section>
+      )}
+
       {/* كل المنتجات + الفلاتر */}
       <section className="container my-5" id="products">
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
           <div>
             {/* العنوان بيتغير حسب البحث او التصنيف */}
-            <h2 className="h4 fw-bold mb-0">
+            <h2 className="h4 section-title mb-1">
               {search
                 ? t("home.searchResults", { q: search })
                 : currentCategory

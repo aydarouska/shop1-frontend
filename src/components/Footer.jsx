@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import useI18n from "../hooks/useI18n";
 import Icon from "./Icon";
+import { resolveProductImage } from "../utils/image";
 
 // الفوتر اللى بيظهر تحت فى كل الصفحات
 export default function Footer() {
@@ -11,12 +12,12 @@ export default function Footer() {
   const { t, tr } = useI18n();
 
   return (
-    <footer className="bg-white border-top mt-5">
+    <footer className="site-footer mt-5">
       <div className="container py-4">
         <div className="row g-4">
           {/* العمود الاول: اسم المتجر و وصف بسيط */}
           <div className="col-md-5">
-            <h5 className="fw-bold text-brand">{settings ? tr(settings, "storeName") : t("brand")}</h5>
+            <h5 className="fw-bold">{settings ? tr(settings, "storeName") : t("brand")}</h5>
             <p className="text-secondary small mb-0">{t("footer.about")}</p>
           </div>
           {/* العمود التانى: روابط سريعه */}
@@ -32,10 +33,10 @@ export default function Footer() {
           <div className="col-12 col-md-4">
             <h6 className="fw-bold">{t("footer.payWith")}</h6>
             <div className="d-flex flex-wrap gap-2 small">
-              <span className="badge bg-light text-dark border text-wrap"><Icon name="card" size={14} /> {t("pay.card")}</span>
-              <span className="badge bg-light text-dark border text-wrap"><Icon name="phone" size={14} /> {t("pay.vodafone_cash")}</span>
-              <span className="badge bg-light text-dark border text-wrap"><Icon name="bolt" size={14} /> {t("pay.instapay")}</span>
-              <span className="badge bg-light text-dark border text-wrap"><Icon name="bank" size={14} /> {t("pay.bank_transfer")}</span>
+              <span className="badge footer-badge text-wrap"><Icon name="card" size={14} /> {t("pay.card")}</span>
+              <span className="badge footer-badge text-wrap"><Icon name="phone" size={14} /> {t("pay.vodafone_cash")}</span>
+              <span className="badge footer-badge text-wrap"><Icon name="bolt" size={14} /> {t("pay.instapay")}</span>
+              <span className="badge footer-badge text-wrap"><Icon name="bank" size={14} /> {t("pay.bank_transfer")}</span>
             </div>
             {settings?.supportPhone && (
               <p className="small mt-2 mb-0">
@@ -47,6 +48,11 @@ export default function Footer() {
         {/* سطر حقوق النشر و السنه بتتحسب تلقائى */}
         <p className="text-center text-secondary small mt-4 mb-0">
           © {new Date().getFullYear()} {settings ? tr(settings, "storeName") : t("brand")} — {t("footer.rights")}
+          {/* تم الاضافه: لينك مصادر صور المنتجات (رخص الصور بتطلب ذكر اصحابها) */}
+          {" · "}
+          <a href={resolveProductImage("/static/products/CREDITS.md")} target="_blank" rel="noreferrer">
+            {t("footer.imageCredits")}
+          </a>
         </p>
       </div>
     </footer>

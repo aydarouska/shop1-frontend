@@ -65,14 +65,15 @@ export default function Navbar() {
   const storeName = settings ? tr(settings, "storeName") : t("brand");
 
   return (
-    <header className="bg-white border-bottom sticky-top tw:z-40">
+    <header className="site-header sticky-top tw:z-40">
       <nav className="navbar navbar-expand-lg py-2">
         <div className="container">
-          <Link to="/" className="navbar-brand fw-bold text-brand d-flex align-items-center gap-2">
-            <span className="tw:inline-flex tw:h-9 tw:w-9 tw:items-center tw:justify-center tw:rounded-xl tw:text-white" style={{ background: "var(--brand)" }}>
+          <Link to="/" className="navbar-brand fw-bold d-flex align-items-center gap-2">
+            {/* تم تعديلها: اللوجو بتدرج الوان */}
+            <span className="brand-logo tw:inline-flex tw:h-9 tw:w-9 tw:items-center tw:justify-center tw:rounded-xl tw:text-white">
               <Icon name="bag" size={20} />
             </span>
-            {storeName}
+            <span className="brand-name">{storeName}</span>
           </Link>
 
           {/* على الموبايل: زرار السله و زرار فتح القائمه */}

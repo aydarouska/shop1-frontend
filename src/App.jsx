@@ -20,6 +20,7 @@ import PaymentResult from "./pages/PaymentResult";
 import Account from "./pages/DashBoard";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Verify from "./pages/Verify";
 import NotFound from "./pages/NotFound";
 import AdminLayout from "./admin/AdminLayout";
 import AdminOverview from "./admin/AdminOverview";
@@ -43,10 +44,12 @@ function App() {
 
   // السله محفوظه فى قاعده البيانات لكل مستخدم:
   // لو فيه مستخدم نجيب سلته - و لو عمل خروج نفضى السله من المتصفح
+  // تم تعديلها: السله بتتجاب بس لو الحساب متأكد (غير كده السيرفر بيرفض)
+  const canShop = Boolean(user) && user.isVerified !== false;
   useEffect(() => {
-    if (user) dispatch(fetchCart());
+    if (canShop) dispatch(fetchCart());
     else dispatch(resetCart());
-  }, [user, dispatch]);
+  }, [canShop, dispatch]);
 
   // كل ما اللغه تتغير: نغير اتجاه الصفحه (rtl/ltr) و ملف bootstrap و عنوان التاب
   useEffect(() => {
@@ -74,6 +77,10 @@ function App() {
           <Route path="/products/:id" element={<ProductDetails />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          {/* تم الاضافه: تأكيد الايميل و الموبايل (محتاج تسجيل دخول بس) */}
+          <Route element={<ProtectedRoute allowUnverified />}>
+            <Route path="/verify" element={<Verify />} />
+          </Route>
 
           {/* صفحات محتاجه تسجيل دخول */}
           <Route element={<ProtectedRoute />}>

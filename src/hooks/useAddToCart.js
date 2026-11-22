@@ -18,6 +18,12 @@ export default function useAddToCart() {
       navigate("/login", { state: { from: location.pathname + location.search } });
       return Promise.resolve(false);
     }
+    // تم الاضافه: الحساب مش متأكد - السله مقفوله لحد ما يأكد الايميل و الموبايل
+    if (user.isVerified === false) {
+      toastError(t("verify.required"));
+      navigate("/verify", { state: { from: location.pathname + location.search } });
+      return Promise.resolve(false);
+    }
 
     return dispatch(addToCart({ productId: product.id, quantity }))
       .unwrap()

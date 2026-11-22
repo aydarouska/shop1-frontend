@@ -23,7 +23,7 @@ export default function CategoryBar() {
   if (!categories.length) return null;
 
   return (
-    <nav className="bg-white border-bottom">
+    <nav className="category-bar border-bottom">
       <div className="container d-flex gap-2 py-2 tw:overflow-x-auto category-scroll">
         {/* زرار "الكل" بيلغى فلتر التصنيف */}
         <Link to="/#products" className={`btn btn-sm rounded-pill text-nowrap ${!active ? "btn-primary" : "btn-light"}`}>

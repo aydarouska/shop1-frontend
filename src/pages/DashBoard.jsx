@@ -21,8 +21,14 @@ export default function Dashboard() {
           <div>
             <div className="fw-bold">{user.name}</div>
             <div className="text-secondary small">{user.email}</div>
+            {/* تم الاضافه: رقم الموبايل (بالشكل المصرى 01...) */}
+            {user.phone && <div className="text-secondary small ltr-text">{user.phone.replace(/^\+20/, "0")}</div>}
             {/* نوع الحساب: مستخدم او ادمن */}
             <span className="badge bg-light text-dark border mt-1">{t(`role.${user.role}`)}</span>
+            {/* تم الاضافه: حاله تأكيد الحساب */}
+            <span className={`badge mt-1 ms-1 ${user.isVerified === false ? "text-bg-warning" : "text-bg-success"}`}>
+              {user.isVerified === false ? t("verify.notVerified") : t("verify.verified")}
+            </span>
           </div>
         </div>
       </div>

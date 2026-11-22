@@ -16,17 +16,47 @@ export const loginUser = createAsyncThunk(
 );
 
 // إنشاء حساب جديد
-export const registerUser = createAsyncThunk(
-  "auth/register",
-  async ({ name, email, password }, { rejectWithValue }) => {
-    try {
-      const res = await AuthApi.register({ name, email, password });
-      return res.data.data;
-    } catch (error) {
-      return rejectWithValue(getErrorMessage(error));
-    }
+// تم تعديلها: بيانات التسجيل الجديده (الاسم الاول و الاخير - الايميل - الموبايل - تأكيد الباسورد - الموافقه على الشروط)
+// السيرفر بيرجع { user, token, delivery } و delivery فيها حاله ارسال الاكواد
+export const registerUser = createAsyncThunk("auth/register", async (form, { rejectWithValue }) => {
+  try {
+    const res = await AuthApi.register(form);
+    return res.data.data;
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error));
   }
-);
+});
+
+// تم الاضافه: تأكيد الايميل او الموبايل بالكود
+// بيرجع بيانات المستخدم بعد التحديث (emailVerified / phoneVerified / isVerified)
+export const verifyCode = createAsyncThunk("auth/verifyCode", async ({ channel, code }, { rejectWithValue }) => {
+  try {
+    const res = await AuthApi.verifyCode(channel, code);
+    return res.data.data.user;
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error));
+  }
+});
+
+// تم الاضافه: طلب كود جديد لقناه معينه
+export const resendCode = createAsyncThunk("auth/resendCode", async (channel, { rejectWithValue }) => {
+  try {
+    const res = await AuthApi.resendCode(channel);
+    return res.data.data.delivery;
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error));
+  }
+});
+
+// تم الاضافه: تعديل رقم الموبايل (و السيرفر بيبعت كود للرقم الجديد)
+export const changePhone = createAsyncThunk("auth/changePhone", async (phone, { rejectWithValue }) => {
+  try {
+    const res = await AuthApi.changePhone(phone);
+    return res.data.data;
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error));
+  }
+});
 
 // جلب بيانات المستخدم الحالي لو فيه توكن محفوظ (عند فتح الموقع)
 export const fetchMe = createAsyncThunk("auth/fetchMe", async (_, { rejectWithValue }) => {
@@ -61,6 +91,13 @@ const initialState = {
   initializing: hasToken(),
   status: "idle",
   error: null,
+  // تم الاضافه: اكواد وضع العرض التجريبى (بتيجى من السيرفر بس لو SHOW_DEV_CODES=true)
+  devCodes: {},
+};
+
+// بيحفظ اكواد العرض التجريبى اللى جت مع الرد (لو موجوده)
+const saveDevCodes = (state, delivery) => {
+  if (delivery?.devCodes) state.devCodes = { ...state.devCodes, ...delivery.devCodes };
 };
 
 const setSession = (state, action) => {
@@ -92,7 +129,10 @@ const authSlice = createSlice({
         state.status = "loading";
         state.error = null;
       })
-      .addCase(registerUser.fulfilled, setSession)
+      .addCase(registerUser.fulfilled, (state, action) => {
+        setSession(state, action);
+        saveDevCodes(state, action.payload.delivery);
+      })
       .addCase(registerUser.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.payload;
@@ -109,7 +149,22 @@ const authSlice = createSlice({
         state.user = null;
         localStorage.removeItem("token");
       })
+      // تأكيد الكود نجح: نحدث بيانات المستخدم و نشيل كود القناه دى
+      .addCase(verifyCode.fulfilled, (state, action) => {
+        state.user = action.payload;
+        // action.meta.arg = اللى اتبعت للـ thunk ({ channel, code })
+        const { [action.meta.arg.channel]: _done, ...rest } = state.devCodes;
+        state.devCodes = rest;
+      })
+      .addCase(resendCode.fulfilled, (state, action) => {
+        saveDevCodes(state, action.payload);
+      })
+      .addCase(changePhone.fulfilled, (state, action) => {
+        state.user = action.payload.user;
+        saveDevCodes(state, action.payload.delivery);
+      })
       .addCase(logoutUser.fulfilled, (state) => {
+        state.devCodes = {};
         state.user = null;
         state.status = "idle";
         localStorage.removeItem("token");

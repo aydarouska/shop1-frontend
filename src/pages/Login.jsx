@@ -18,8 +18,11 @@ export default function Login() {
   const from = location.state?.from || "/";
 
   // اول ما يسجل دخول بنجاح نرجعه للصفحه اللى كان رايحلها
+  // تم تعديلها: لو حسابه لسه مش متأكد (الايميل او الموبايل) نوديه لصفحه التأكيد الاول
   useEffect(() => {
-    if (user) navigate(from, { replace: true });
+    if (!user) return;
+    if (user.isVerified === false) navigate("/verify", { replace: true, state: { from } });
+    else navigate(from, { replace: true });
   }, [user, from, navigate]);
 
   // نمسح اى خطأ قديم لما الصفحه تفتح
@@ -48,7 +51,7 @@ export default function Login() {
           <label className="form-label" htmlFor="password">{t("auth.password")}</label>
           <input id="password" name="password" type="password" dir="ltr" required className="form-control" value={form.password} onChange={handleChange} autoComplete="current-password" />
         </div>
-        <button type="submit" className="btn btn-primary btn-lg" disabled={status === "loading"}>
+        <button type="submit" className="btn btn-primary btn-lg btn-glow" disabled={status === "loading"}>
           {status === "loading" ? <span className="spinner-border spinner-border-sm" /> : t("nav.login")}
         </button>
       </form>
