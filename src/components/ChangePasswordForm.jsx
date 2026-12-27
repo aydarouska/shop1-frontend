@@ -58,7 +58,7 @@ export default function ChangePasswordForm() {
               <label className="form-label" htmlFor={name}>{t(label)}</label>
               <input id={name} name={name} type="password" dir="ltr" required className="form-control" value={form[name]} onChange={handleChange} autoComplete={autoComplete} />
               {/* شروط الباسورد تحت حقل الباسورد الجديد بس */}
-              {name === "newPassword" && <div className="form-text">{t("auth.passwordRule")}</div>}
+              {name === "newPassword" && <div className="form-text">{t("auth.newPasswordRule")}</div>}
             </div>
           ))}
           <button type="submit" className="btn btn-primary" disabled={saving}>
