@@ -10,5 +10,7 @@ export const getMe = () => api.get("/auth/me");
 export const verifyCode = (channel, code) => api.post(`/auth/verify/${channel}`, { code });
 // تم الاضافه: طلب كود جديد
 export const resendCode = (channel) => api.post(`/auth/verify/${channel}/resend`);
+// تم الاضافه: تغيير الباسورد - data = { currentPassword, newPassword, confirmPassword }
+export const changePassword = (data) => api.patch("/auth/password", data);
 // تم الاضافه: تعديل رقم الموبايل قبل التأكيد (لو اتكتب غلط)
 export const changePhone = (phone) => api.patch("/auth/phone", { phone });

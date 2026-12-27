@@ -2,6 +2,7 @@ import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import useI18n from "../hooks/useI18n";
 import Icon from "../components/Icon";
+import ChangePasswordForm from "../components/ChangePasswordForm";
 
 // صفحه "حسابى": بيانات المستخدم و روابط سريعه
 export default function Dashboard() {
@@ -47,6 +48,8 @@ export default function Dashboard() {
           </div>
         )}
       </div>
+      {/* تم الاضافه: فورم تغيير الباسورد */}
+      <ChangePasswordForm />
     </div>
   );
 }
