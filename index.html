@@ -2,6 +2,16 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
+    <!-- تم اضافه تحويل لـ نسخه GitHub Pages القديمه لانها مش بتجيب المنتجات -->
+    <script>
+      // هذا يقوم بتحويل الزائر لنفس الصفحه على المتجر الاساسى وده بيتم عن طريق ال location.replace
+      if (location.hostname === "aydarouska.github.io") {
+        location.replace(
+          "https://shop1-store.vercel.app" +
+            location.pathname.replace(/^\/shop1-frontend/, "") + location.search + location.hash
+        );
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#4F46E5" />
