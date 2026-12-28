@@ -5,7 +5,7 @@
 An online store for the Egyptian market, in Arabic and English, with prices in EGP and USD.
 
 - **Live site:** https://shop1-store.vercel.app
-- **Backend repository:** [E-commerce-backend-training-one](https://github.com/aydarouska/E-commerce-backend-training-one)
+- **Backend repository:** [shop1-backend](https://github.com/aydarouska/shop1-backend)
 
 ## Try the store with the demo account
 
@@ -50,7 +50,7 @@ React, Redux Toolkit, React Router, Tailwind CSS, Bootstrap, Axios and Vite.
 
 ## Run it on your computer
 
-You need Node.js, and the [backend](https://github.com/aydarouska/E-commerce-backend-training-one) running on your computer.
+You need Node.js, and the [backend](https://github.com/aydarouska/shop1-backend) running on your computer.
 
 1. Install the packages:
 
@@ -70,7 +70,7 @@ You need Node.js, and the [backend](https://github.com/aydarouska/E-commerce-bac
    npm run dev
    ```
 
-4. Open http://localhost:5173/E-commerce-frontend-training-one/
+4. Open http://localhost:5173/shop1-frontend/
 
 The demo account above is on the live site. On your own computer, create an account from the register page.
 
@@ -87,7 +87,7 @@ All rights reserved. The code is public for viewing only and may not be used or 
 متجر إلكتروني للسوق المصري، بالعربي والإنجليزي، والأسعار بالجنيه المصري والدولار.
 
 - **الموقع:** https://shop1-store.vercel.app
-- **مستودع الباك إند:** [E-commerce-backend-training-one](https://github.com/aydarouska/E-commerce-backend-training-one)
+- **مستودع الباك إند:** [shop1-backend](https://github.com/aydarouska/shop1-backend)
 
 ### جرّب المتجر بالحساب التجريبي
 
@@ -132,7 +132,7 @@ React و Redux Toolkit و React Router و Tailwind CSS و Bootstrap و Axios و 
 
 ### تشغيل المشروع على جهازك
 
-محتاج Node.js، ومحتاج [الباك إند](https://github.com/aydarouska/E-commerce-backend-training-one) يكون شغال على جهازك.
+محتاج Node.js، ومحتاج [الباك إند](https://github.com/aydarouska/shop1-backend) يكون شغال على جهازك.
 
 1. نزّل المكتبات:
 
@@ -152,7 +152,7 @@ React و Redux Toolkit و React Router و Tailwind CSS و Bootstrap و Axios و 
    npm run dev
    ```
 
-4. افتح http://localhost:5173/E-commerce-frontend-training-one/
+4. افتح http://localhost:5173/shop1-frontend/
 
 الحساب التجريبي اللي فوق موجود على الموقع الأونلاين. على جهازك اعمل حساب جديد من صفحة التسجيل.
 
