@@ -74,6 +74,10 @@ You need Node.js, and the [backend](https://github.com/aydarouska/E-commerce-bac
 
 The demo account above is on the live site. On your own computer, create an account from the register page.
 
+## License
+
+All rights reserved. The code is public for viewing only and may not be used or copied without permission. See [LICENSE](LICENSE).
+
 ---
 
 <div dir="rtl">
@@ -151,5 +155,9 @@ React و Redux Toolkit و React Router و Tailwind CSS و Bootstrap و Axios و 
 4. افتح http://localhost:5173/E-commerce-frontend-training-one/
 
 الحساب التجريبي اللي فوق موجود على الموقع الأونلاين. على جهازك اعمل حساب جديد من صفحة التسجيل.
+
+### الرخصة
+
+جميع الحقوق محفوظة. الكود معروض للاطلاع فقط، وممنوع نسخه أو استخدامه من غير إذن. التفاصيل في ملف [LICENSE](LICENSE).
 
 </div>
