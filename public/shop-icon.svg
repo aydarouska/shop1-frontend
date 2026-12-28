@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<!-- الوان التدرج البنفسجى و البرتقالى -->
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset=".5" stop-color="#6D28D9"/><stop offset="1" stop-color="#3B0F9E"/></linearGradient>
+<linearGradient id="w1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C084FC"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+<linearGradient id="w2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#E455D8"/></linearGradient>
+<linearGradient id="am" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD34D"/><stop offset="1" stop-color="#FF9F1C"/></linearGradient>
+<linearGradient id="wh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#EADDFF"/></linearGradient>
+<clipPath id="c"><rect width="128" height="128" rx="30"/></clipPath></defs>
+<!-- الخلفيه المموجه -->
+<g clip-path="url(#c)"><rect width="128" height="128" fill="url(#bg)"/>
+<path d="M0 0H128V22C104 44 84 14 56 30S18 60 0 50Z" fill="url(#w1)" opacity=".75"/>
+<path d="M0 92C24 76 42 104 70 94S108 66 128 78V128H0Z" fill="url(#w2)" opacity=".8"/>
+<path d="M0 112C26 98 48 122 76 112S112 92 128 100V128H0Z" fill="#F472B6" opacity=".55"/></g>
+<!-- عربيه التسوق: السله و اليد و الابتسامه و العجل -->
+<path d="M40 42H102a6 6 0 0 1 5.800 7.500L102 70.500A7 7 0 0 1 95.200 75.500H48Z" fill="url(#wh)"/><path d="M20 32h9.500a7 7 0 0 1 6.800 5.300L46.500 80a6 6 0 0 0 5.800 4.500H93" fill="none" stroke="#fff" stroke-width="8.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 54c5 10 25 10 31 0" fill="none" stroke="#7C3AED" stroke-width="6" stroke-linecap="round"/><circle cx="55" cy="101" r="8" fill="url(#am)"/><circle cx="87" cy="101" r="8" fill="url(#am)"/></svg>
